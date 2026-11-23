@@ -1,0 +1,398 @@
+===========================================================================
+ME01 Query Decomposition Diagnostic
+===========================================================================
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 1431.38it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+ChromaDB 向量数据库初始化成功！
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   4%|▍         | 8/201 [00:00<00:03, 58.14it/s]Loading weights:  11%|█         | 22/201 [00:00<00:01, 94.15it/s]Loading weights:  16%|█▌        | 32/201 [00:00<00:01, 94.44it/s]Loading weights:  21%|██▏       | 43/201 [00:00<00:01, 91.20it/s]Loading weights:  26%|██▋       | 53/201 [00:00<00:01, 84.16it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 321.57it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.888 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid candidate count: 9
+
+Candidate Recall Check:
+Gold Evidence count: 2
+Gold Evidence found: 2
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+BASELINE: ORIGINAL QUESTION
+===========================================================================
+
+Rank: 1 [GOLD]
+Source: salary_benefits_test.txt
+ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Rerank Score: 0.997523
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+薪酬福利管理制度
+
+公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。
+
+员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。
+
+岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+
+Rank: 2
+Source: business_trip_test.txt
+ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+Rerank Score: 0.958617
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工差旅管理制度
+
+员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。
+
+国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。
+
+员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。
+
+短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+
+Rank: 3
+Source: attendance_policy_test.txt
+ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Rerank Score: 0.624864
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工考勤管理制度
+
+公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。
+
+员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。
+
+员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。
+
+考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+
+Rank: 4 [GOLD]
+Source: new_company_policy.txt
+ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Rerank Score: 0.604836
+Text: 公司名称：星辰科技
+
+海外派遣政策：
+符合条件的员工可以申请海外派遣。
+海外派遣员工每月享有 3000 元海外派遣补贴。
+补贴从正式派遣之日起计算。
+
+Rank: 5
+Source: leave_policy_test.txt
+ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Rerank Score: 0.003828
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工休假管理制度
+
+员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。
+
+员工申请病假时，应根据公司要求提交医院出具的相关证明材料。
+
+员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。
+
+休假申请记录应由员工和所属部门妥善保存。
+
+Rank: 6
+Source: employee_handbook.txt
+ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+Rerank Score: 0.002068
+Text: 员工手册
+
+第一章：工作时间
+
+公司实行标准工作制。员工工作时间为周一至周五，
+上午9点至下午6点，中午休息1小时。
+
+第二章：休假制度
+
+员工每年享有5天带薪年假。
+员工需要请假时，应提前向直属主管提交申请。
+病假需要根据公司制度提供相关
+
+Rank: 7
+Source: employee_handbook.txt
+ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Rerank Score: 0.000094
+Text: 提交申请。
+病假需要根据公司制度提供相关证明。
+
+第三章：试用期制度
+
+新员工试用期为3个月。
+试用期结束后，公司将根据员工的工作表现进行转正评估。
+
+Rank: 8
+Source: version_test.txt
+ID: a423c3b163de462f003d9fe91d073fe43b62393f56dd1cb0a8c8d7b368702e15
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+
+Rank: 9
+Source: version_test.txt
+ID: 42ccd0a0267851255c302fbfc61a8c909ccad83d5b9bbe3fb2b4e51711fac5e6
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  2.14it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+DECOMPOSED QUERY: Q1：海外派遣补贴
+Question: 正式长期海外派遣员工每月可以获得多少补贴？补贴从什么时候开始计算？
+===========================================================================
+
+Rank: 1 [GOLD]
+Source: new_company_policy.txt
+ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Rerank Score: 0.997448
+Text: 公司名称：星辰科技
+
+海外派遣政策：
+符合条件的员工可以申请海外派遣。
+海外派遣员工每月享有 3000 元海外派遣补贴。
+补贴从正式派遣之日起计算。
+
+Rank: 2
+Source: business_trip_test.txt
+ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+Rerank Score: 0.979979
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工差旅管理制度
+
+员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。
+
+国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。
+
+员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。
+
+短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+
+Rank: 3
+Source: salary_benefits_test.txt
+ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Rerank Score: 0.951917
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+薪酬福利管理制度
+
+公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。
+
+员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。
+
+岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+
+Rank: 4
+Source: attendance_policy_test.txt
+ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Rerank Score: 0.708650
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工考勤管理制度
+
+公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。
+
+员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。
+
+员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。
+
+考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+
+Rank: 5
+Source: leave_policy_test.txt
+ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Rerank Score: 0.002908
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工休假管理制度
+
+员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。
+
+员工申请病假时，应根据公司要求提交医院出具的相关证明材料。
+
+员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。
+
+休假申请记录应由员工和所属部门妥善保存。
+
+Rank: 6
+Source: employee_handbook.txt
+ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+Rerank Score: 0.001308
+Text: 员工手册
+
+第一章：工作时间
+
+公司实行标准工作制。员工工作时间为周一至周五，
+上午9点至下午6点，中午休息1小时。
+
+第二章：休假制度
+
+员工每年享有5天带薪年假。
+员工需要请假时，应提前向直属主管提交申请。
+病假需要根据公司制度提供相关
+
+Rank: 7
+Source: employee_handbook.txt
+ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Rerank Score: 0.000067
+Text: 提交申请。
+病假需要根据公司制度提供相关证明。
+
+第三章：试用期制度
+
+新员工试用期为3个月。
+试用期结束后，公司将根据员工的工作表现进行转正评估。
+
+Rank: 8
+Source: version_test.txt
+ID: a423c3b163de462f003d9fe91d073fe43b62393f56dd1cb0a8c8d7b368702e15
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+
+Rank: 9
+Source: version_test.txt
+ID: 42ccd0a0267851255c302fbfc61a8c909ccad83d5b9bbe3fb2b4e51711fac5e6
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+
+Sub-question Gold Diagnostic:
+Gold Rank: 1
+Gold Rerank Score: 0.997448
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.07s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.73it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+DECOMPOSED QUERY: Q2：季度绩效奖金
+Question: 员工的季度绩效奖金根据什么考核结果确定或发放？
+===========================================================================
+
+Rank: 1 [GOLD]
+Source: salary_benefits_test.txt
+ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Rerank Score: 0.997966
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+薪酬福利管理制度
+
+公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。
+
+员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。
+
+岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+
+Rank: 2
+Source: attendance_policy_test.txt
+ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Rerank Score: 0.019365
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工考勤管理制度
+
+公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。
+
+员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。
+
+员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。
+
+考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+
+Rank: 3
+Source: leave_policy_test.txt
+ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Rerank Score: 0.005537
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工休假管理制度
+
+员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。
+
+员工申请病假时，应根据公司要求提交医院出具的相关证明材料。
+
+员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。
+
+休假申请记录应由员工和所属部门妥善保存。
+
+Rank: 4
+Source: business_trip_test.txt
+ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+Rerank Score: 0.003965
+Text: ﻿【测试用模拟制度数据——非真实公司政策】
+
+员工差旅管理制度
+
+员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。
+
+国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。
+
+员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。
+
+短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+
+Rank: 5
+Source: employee_handbook.txt
+ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+Rerank Score: 0.003038
+Text: 员工手册
+
+第一章：工作时间
+
+公司实行标准工作制。员工工作时间为周一至周五，
+上午9点至下午6点，中午休息1小时。
+
+第二章：休假制度
+
+员工每年享有5天带薪年假。
+员工需要请假时，应提前向直属主管提交申请。
+病假需要根据公司制度提供相关
+
+Rank: 6
+Source: employee_handbook.txt
+ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Rerank Score: 0.000586
+Text: 提交申请。
+病假需要根据公司制度提供相关证明。
+
+第三章：试用期制度
+
+新员工试用期为3个月。
+试用期结束后，公司将根据员工的工作表现进行转正评估。
+
+Rank: 7
+Source: new_company_policy.txt
+ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Rerank Score: 0.000043
+Text: 公司名称：星辰科技
+
+海外派遣政策：
+符合条件的员工可以申请海外派遣。
+海外派遣员工每月享有 3000 元海外派遣补贴。
+补贴从正式派遣之日起计算。
+
+Rank: 8
+Source: version_test.txt
+ID: a423c3b163de462f003d9fe91d073fe43b62393f56dd1cb0a8c8d7b368702e15
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+
+Rank: 9
+Source: version_test.txt
+ID: 42ccd0a0267851255c302fbfc61a8c909ccad83d5b9bbe3fb2b4e51711fac5e6
+Rerank Score: 0.000037
+Text: Document version management test. Version two. This is the updated test document for enterprise knowledge base.
+
+Sub-question Gold Diagnostic:
+Gold Rank: 1
+Gold Rerank Score: 0.997966
+
+===========================================================================
+Query decomposition diagnostic completed.
+No ChromaDB data was modified.
+===========================================================================

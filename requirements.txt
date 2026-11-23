@@ -1,0 +1,16 @@
+﻿chromadb==1.5.9
+fastapi==0.165.0
+jieba==0.42.1
+langgraph==1.2.24
+openai==3.57.0
+pymupdf==2.1
+python-docx==1.2.0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+rank-bm25==0.2.2
+requests==2.34.2
+sentence-transformers==6.3.0
+starlette==1.10.0
+streamlit==1.67.0
+torch==2.15.0
+uvicorn==0.54.0

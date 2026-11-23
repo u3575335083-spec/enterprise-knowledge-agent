@@ -1,0 +1,475 @@
+============================================================
+Day 09-10：Reranker Candidate-K Ablation Study
+============================================================
+评估问题数量：20
+最终返回数量 Top-K：5
+候选数量实验组：[5, 7, 9]
+
+正在初始化 Embedding 模型...
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 1465.99it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+
+正在初始化 ChromaDB...
+ChromaDB 向量数据库初始化成功！
+
+正在初始化 BGE Reranker...
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   3%|▎         | 7/201 [00:00<00:03, 62.95it/s]Loading weights:   8%|▊         | 16/201 [00:00<00:02, 74.53it/s]Loading weights:  16%|█▋        | 33/201 [00:00<00:01, 104.94it/s]Loading weights:  22%|██▏       | 44/201 [00:00<00:01, 100.61it/s]Loading weights:  27%|██▋       | 54/201 [00:00<00:01, 78.62it/s] Loading weights:  31%|███▏      | 63/201 [00:00<00:01, 80.72it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 265.94it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.628 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+
+当前知识库文本块数量：9
+实际实验组：[5, 7, 9]
+
+============================================================
+测试问题 1/20
+问题：公司的海外派遣补贴是多少？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.22it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.25it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 2/20
+问题：如果公司安排我去国外工作，每个月能多拿多少钱？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.06it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.06it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.33it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.19it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.20it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 3/20
+问题：海外派遣补助从什么时候开始发放？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.09it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.38it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.38it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 4/20
+问题：正式派遣后每月有多少补贴？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.97it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.97it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.22it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.26it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 5/20
+问题：公司的正常工作时间是什么？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.42it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.28it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.36it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 6/20
+问题：公司一天实际上班几个小时？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.97it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.97it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+
+[诊断] Q6 | Candidate-K=5
+  1. Source: attendance_policy_test.txt | Score: 0.336677 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  2. Source: employee_handbook.txt | Score: 0.225777 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  3. Source: leave_policy_test.txt | Score: 0.016110 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  4. Source: salary_benefits_test.txt | Score: 0.003147 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. Source: employee_handbook.txt | Score: 0.000039 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+
+[诊断] Q6 | Candidate-K=7
+  1. Source: attendance_policy_test.txt | Score: 0.336677 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  2. Source: employee_handbook.txt | Score: 0.225777 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  3. Source: business_trip_test.txt | Score: 0.029772 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. Source: leave_policy_test.txt | Score: 0.016110 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. Source: salary_benefits_test.txt | Score: 0.003147 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.31it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+[诊断] Q6 | Candidate-K=9
+  1. Source: attendance_policy_test.txt | Score: 0.336677 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  2. Source: employee_handbook.txt | Score: 0.225777 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  3. Source: business_trip_test.txt | Score: 0.029772 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. Source: leave_policy_test.txt | Score: 0.016110 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. Source: salary_benefits_test.txt | Score: 0.003147 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+============================================================
+测试问题 7/20
+问题：公司每周哪几天需要上班？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.99it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.99it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.39it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 8/20
+问题：员工一年有几天带薪年假？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.86it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.23it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.26it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 9/20
+问题：如果员工想请假，需要向谁申请？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+
+[诊断] Q9 | Candidate-K=5
+  1. Source: leave_policy_test.txt | Score: 0.726348 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  2. Source: attendance_policy_test.txt | Score: 0.710840 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. Source: employee_handbook.txt | Score: 0.485658 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  4. Source: employee_handbook.txt | Score: 0.365631 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. Source: new_company_policy.txt | Score: 0.148101 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+
+[诊断] Q9 | Candidate-K=7
+  1. Source: leave_policy_test.txt | Score: 0.726348 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  2. Source: attendance_policy_test.txt | Score: 0.710840 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. Source: employee_handbook.txt | Score: 0.485658 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  4. Source: employee_handbook.txt | Score: 0.365631 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. Source: new_company_policy.txt | Score: 0.148101 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.19it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.20it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+[诊断] Q9 | Candidate-K=9
+  1. Source: leave_policy_test.txt | Score: 0.726348 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  2. Source: attendance_policy_test.txt | Score: 0.710840 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. Source: employee_handbook.txt | Score: 0.485658 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  4. Source: employee_handbook.txt | Score: 0.365631 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. Source: new_company_policy.txt | Score: 0.148101 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+============================================================
+测试问题 10/20
+问题：请病假需要提供什么材料？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.05it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.05it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.18it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.17it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 11/20
+问题：新员工入职后多久可以转正？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.75it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.75it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.17it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.17it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 12/20
+问题：公司的试用期一般是几个月？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.98it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.98it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.38it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.38it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 13/20
+问题：员工长期被派驻海外后，每个月固定享有多少补贴？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+
+[诊断] Q13 | Candidate-K=5
+  1. Source: business_trip_test.txt | Score: 0.986391 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. Source: new_company_policy.txt | Score: 0.958766 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. Source: salary_benefits_test.txt | Score: 0.948113 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. Source: attendance_policy_test.txt | Score: 0.524034 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: employee_handbook.txt | Score: 0.000129 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.30it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.30it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+
+[诊断] Q13 | Candidate-K=7
+  1. Source: business_trip_test.txt | Score: 0.986391 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. Source: new_company_policy.txt | Score: 0.958766 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. Source: salary_benefits_test.txt | Score: 0.948113 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. Source: attendance_policy_test.txt | Score: 0.524034 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: leave_policy_test.txt | Score: 0.008570 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.14it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.12it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+[诊断] Q13 | Candidate-K=9
+  1. Source: business_trip_test.txt | Score: 0.986391 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. Source: new_company_policy.txt | Score: 0.958767 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. Source: salary_benefits_test.txt | Score: 0.948113 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. Source: attendance_policy_test.txt | Score: 0.524034 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: leave_policy_test.txt | Score: 0.008570 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+============================================================
+测试问题 14/20
+问题：正式海外派遣的月度补贴金额是多少，而不是短期出差报销费用？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 6 个，返回 6 个。
+混合检索完成：向量候选 9 个，BM25 候选 6 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.81it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.81it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.20it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 15/20
+问题：长期海外派遣员工的补贴是否按照季度绩效考核结果计算？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+
+[诊断] Q15 | Candidate-K=5
+  1. Source: salary_benefits_test.txt | Score: 0.999358 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [正确]
+  2. Source: business_trip_test.txt | Score: 0.863858 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. Source: attendance_policy_test.txt | Score: 0.776385 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. Source: new_company_policy.txt | Score: 0.717777 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  5. Source: leave_policy_test.txt | Score: 0.001567 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.29it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.29it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+
+[诊断] Q15 | Candidate-K=7
+  1. Source: salary_benefits_test.txt | Score: 0.999358 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [正确]
+  2. Source: business_trip_test.txt | Score: 0.863858 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. Source: attendance_policy_test.txt | Score: 0.776385 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. Source: new_company_policy.txt | Score: 0.717777 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  5. Source: leave_policy_test.txt | Score: 0.001567 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+[诊断] Q15 | Candidate-K=9
+  1. Source: salary_benefits_test.txt | Score: 0.999358 | ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [正确]
+  2. Source: business_trip_test.txt | Score: 0.863858 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. Source: attendance_policy_test.txt | Score: 0.776385 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. Source: new_company_policy.txt | Score: 0.717777 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  5. Source: leave_policy_test.txt | Score: 0.001567 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+============================================================
+测试问题 16/20
+问题：海外派遣补贴从正式派遣之日起计算，还是按照国内出差天数计算？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.80it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.80it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.34it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.19it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.19it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 17/20
+问题：公司规定的正常上下班具体时间是什么？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.91it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.91it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.21it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.24it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 18/20
+问题：员工每周正常工作日具体是哪几天？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.93it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.93it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.23it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.25it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 19/20
+问题：员工每年实际享有多少天带薪年假？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.35it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+============================================================
+测试问题 20/20
+问题：员工申请病假时必须提交什么证明？
+============================================================
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Hybrid 候选池数量：9
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.84it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.84it/s]
+Reranker 重排序完成：输入 5 个候选，输出 5 个结果。
+
+[诊断] Q20 | Candidate-K=5
+  1. Source: leave_policy_test.txt | Score: 0.997210 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [正确]
+  2. Source: employee_handbook.txt | Score: 0.996988 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. Source: employee_handbook.txt | Score: 0.548558 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. Source: attendance_policy_test.txt | Score: 0.027600 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: new_company_policy.txt | Score: 0.000253 | ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.40it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.40it/s]
+Reranker 重排序完成：输入 7 个候选，输出 5 个结果。
+
+[诊断] Q20 | Candidate-K=7
+  1. Source: leave_policy_test.txt | Score: 0.997210 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [正确]
+  2. Source: employee_handbook.txt | Score: 0.996988 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. Source: employee_handbook.txt | Score: 0.548558 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. Source: attendance_policy_test.txt | Score: 0.027600 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: business_trip_test.txt | Score: 0.012381 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.22it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.25it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+[诊断] Q20 | Candidate-K=9
+  1. Source: leave_policy_test.txt | Score: 0.997210 | ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [正确]
+  2. Source: employee_handbook.txt | Score: 0.996988 | ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. Source: employee_handbook.txt | Score: 0.548558 | ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. Source: attendance_policy_test.txt | Score: 0.027600 | ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. Source: business_trip_test.txt | Score: 0.012381 | ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+
+
+
+============================================================
+所有问题处理完成，开始计算指标
+============================================================
+
+============================================================
+1. Vector Search Baseline
+============================================================
+Recall@1: 0.8250
+Recall@3: 1.0000
+Recall@5: 1.0000
+MRR:      0.9250
+
+============================================================
+2. Hybrid Search Baseline
+============================================================
+Recall@1: 0.7250
+Recall@3: 0.9500
+Recall@5: 1.0000
+MRR:      0.8600
+
+============================================================
+3. Hybrid + BGE Reranker (Candidate-K=5)
+============================================================
+Recall@1: 0.6750
+Recall@3: 0.9750
+Recall@5: 1.0000
+MRR:      0.8417
+
+============================================================
+3. Hybrid + BGE Reranker (Candidate-K=7)
+============================================================
+Recall@1: 0.6750
+Recall@3: 0.9750
+Recall@5: 1.0000
+MRR:      0.8417
+
+============================================================
+3. Hybrid + BGE Reranker (Candidate-K=9)
+============================================================
+Recall@1: 0.6750
+Recall@3: 0.9750
+Recall@5: 1.0000
+MRR:      0.8417
+
+
+
+================================================================================
+Day 09-10 Candidate-K 消融实验汇总
+================================================================================
+方案                              Recall@1    Recall@3    Recall@5         MRR
+--------------------------------------------------------------------------------
+Vector Search                     0.8250      1.0000      1.0000      0.9250
+Hybrid Search                     0.7250      0.9500      1.0000      0.8600
+Reranker Candidate-K=5            0.6750      0.9750      1.0000      0.8417
+Reranker Candidate-K=7            0.6750      0.9750      1.0000      0.8417
+Reranker Candidate-K=9            0.6750      0.9750      1.0000      0.8417
+
+实验完成。
+
+注意：所有 Reranker 实验使用同一份 Hybrid 候选排序，只改变送入 Reranker 的候选数量。

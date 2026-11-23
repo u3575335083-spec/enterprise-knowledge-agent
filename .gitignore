@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# Local database and uploaded data
+data/chroma_db/
+data/raw/
+data/uploads/
+
+# IDE
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Nested virtual environment
+enterprise-knowledge-agent/
+
+# Debug output
+response.json

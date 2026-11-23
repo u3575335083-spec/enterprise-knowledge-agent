@@ -1,0 +1,37 @@
+{
+    "experiment": "Day 09 - Retrieval Optimization",
+    "dataset": {
+        "questions": 5,
+        "gold_evidence": 10,
+        "question_ids": [
+            "ME01",
+            "ME02",
+            "ME03",
+            "ME04",
+            "ME05"
+        ]
+    },
+    "baseline": {
+        "name": "Hybrid Search + Greedy Evidence Coverage",
+        "Recall@1": 0.5,
+        "Recall@3": 1.0,
+        "Recall@5": 1.0,
+        "Complete Evidence@3": 1.0,
+        "Complete Evidence@5": 1.0,
+        "Mean Gold Evidence Rank": 1.5
+    },
+    "evidence_aware": {
+        "name": "Evidence-aware Retrieval",
+        "Recall@1": 0.4,
+        "Recall@3": 0.9,
+        "Recall@5": 0.9,
+        "Complete Evidence@3": 0.8,
+        "Complete Evidence@5": 0.8,
+        "Mean Gold Evidence Rank": 2.0
+    },
+    "conclusion": {
+        "best_current_method": "Hybrid Search + Greedy Evidence Coverage",
+        "evidence_aware_status": "Experimental; not selected as final method",
+        "main_limitation": "Document-level query decomposition may fail to distinguish different chunks within the same document."
+    }
+}

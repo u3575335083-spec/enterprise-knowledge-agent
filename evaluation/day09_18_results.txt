@@ -1,0 +1,472 @@
+===========================================================================
+Day 09-18 Multi-Evidence Coverage Evaluation
+===========================================================================
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 767.19it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+ChromaDB 向量数据库初始化成功！
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▌         | 11/201 [00:00<00:01, 103.16it/s]Loading weights:  11%|█         | 22/201 [00:00<00:01, 99.96it/s] Loading weights:  19%|█▉        | 38/201 [00:00<00:01, 119.63it/s]Loading weights:  28%|██▊       | 56/201 [00:00<00:01, 141.81it/s]Loading weights:  35%|███▌      | 71/201 [00:00<00:00, 139.42it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 366.91it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.713 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+
+
+###########################################################################
+ME01: 正式长期海外派遣补贴与季度绩效奖金有什么区别？分别按照什么方式确定或发放？
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidate Count: 9
+Candidate Recall: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  2.04it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+---------------------------------------------------------------------------
+ME01 | HYBRID + BGE RERANKER
+---------------------------------------------------------------------------
+Gold Ranks: [4, 1]
+Complete@1: No
+Complete@3: No
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. salary_benefits_test.txt [GOLD]
+   Rerank Score: 0.997523
+2. business_trip_test.txt
+   Rerank Score: 0.958617
+3. attendance_policy_test.txt
+   Rerank Score: 0.624864
+4. new_company_policy.txt [GOLD]
+   Rerank Score: 0.604836
+5. leave_policy_test.txt
+   Rerank Score: 0.003828
+
+===========================================================================
+QUERY DECOMPOSITION
+===========================================================================
+
+Q1：海外派遣补贴
+Query: 正式长期海外派遣员工每月可以获得多少补贴？补贴从什么时候开始计算？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.89it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.63it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. new_company_policy.txt
+  2. business_trip_test.txt
+  3. salary_benefits_test.txt
+
+Q2：季度绩效奖金
+Query: 员工的季度绩效奖金根据什么考核结果确定或发放？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.14s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.63it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. salary_benefits_test.txt
+  2. attendance_policy_test.txt
+  3. leave_policy_test.txt
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE
+===========================================================================
+Q1：海外派遣补贴 -> new_company_policy.txt
+Q2：季度绩效奖金 -> salary_benefits_test.txt
+
+---------------------------------------------------------------------------
+ME01 | HYBRID + GREEDY EVIDENCE COVERAGE
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. new_company_policy.txt [GOLD]
+   Coverage Score: 0.031319
+2. salary_benefits_test.txt [GOLD]
+   Coverage Score: 0.032266
+3. business_trip_test.txt
+   Coverage Score: 0.031754
+4. attendance_policy_test.txt
+   Coverage Score: 0.031754
+5. leave_policy_test.txt
+   Coverage Score: 0.031258
+
+
+###########################################################################
+ME02: 短期海外商务差旅与正式长期海外派遣有什么区别？两者分别涉及哪些费用或补贴？
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidate Count: 9
+Candidate Recall: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.80it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+---------------------------------------------------------------------------
+ME02 | HYBRID + BGE RERANKER
+---------------------------------------------------------------------------
+Gold Ranks: [1, 3]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. business_trip_test.txt [GOLD]
+   Rerank Score: 0.999704
+2. salary_benefits_test.txt
+   Rerank Score: 0.790307
+3. new_company_policy.txt [GOLD]
+   Rerank Score: 0.660308
+4. attendance_policy_test.txt
+   Rerank Score: 0.277006
+5. leave_policy_test.txt
+   Rerank Score: 0.000614
+
+===========================================================================
+QUERY DECOMPOSITION
+===========================================================================
+
+Q1：短期海外商务差旅
+Query: 员工短期海外商务差旅属于什么性质？可以申请哪些差旅费用或报销？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.87it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. business_trip_test.txt
+  2. new_company_policy.txt
+  3. attendance_policy_test.txt
+
+Q2：正式长期海外派遣
+Query: 正式长期海外派遣员工每月享有什么补贴？补贴金额和起算时间是什么？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.05s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.75it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. new_company_policy.txt
+  2. business_trip_test.txt
+  3. salary_benefits_test.txt
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE
+===========================================================================
+Q1：短期海外商务差旅 -> business_trip_test.txt
+Q2：正式长期海外派遣 -> new_company_policy.txt
+
+---------------------------------------------------------------------------
+ME02 | HYBRID + GREEDY EVIDENCE COVERAGE
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. business_trip_test.txt [GOLD]
+   Coverage Score: 0.032522
+2. new_company_policy.txt [GOLD]
+   Coverage Score: 0.032522
+3. attendance_policy_test.txt
+   Coverage Score: 0.031498
+4. salary_benefits_test.txt
+   Coverage Score: 0.031498
+5. leave_policy_test.txt
+   Coverage Score: 0.030536
+
+
+###########################################################################
+ME03: 考勤记录是否直接决定海外派遣补贴金额？海外派遣补贴从什么时候开始计算？
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidate Count: 9
+Candidate Recall: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  2.23it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.92it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+---------------------------------------------------------------------------
+ME03 | HYBRID + BGE RERANKER
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. attendance_policy_test.txt [GOLD]
+   Rerank Score: 0.998938
+2. new_company_policy.txt [GOLD]
+   Rerank Score: 0.971341
+3. salary_benefits_test.txt
+   Rerank Score: 0.938890
+4. business_trip_test.txt
+   Rerank Score: 0.835046
+5. leave_policy_test.txt
+   Rerank Score: 0.003457
+
+===========================================================================
+QUERY DECOMPOSITION
+===========================================================================
+
+Q1：考勤与派遣补贴
+Query: 员工考勤记录是否直接决定海外派遣资格或海外派遣补贴金额？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.07it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. attendance_policy_test.txt
+  2. salary_benefits_test.txt
+  3. new_company_policy.txt
+
+Q2：派遣补贴起算时间
+Query: 海外派遣补贴从哪一天开始计算？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.12it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. new_company_policy.txt
+  2. attendance_policy_test.txt
+  3. business_trip_test.txt
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE
+===========================================================================
+Q1：考勤与派遣补贴 -> attendance_policy_test.txt
+Q2：派遣补贴起算时间 -> new_company_policy.txt
+
+---------------------------------------------------------------------------
+ME03 | HYBRID + GREEDY EVIDENCE COVERAGE
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. attendance_policy_test.txt [GOLD]
+   Coverage Score: 0.032522
+2. new_company_policy.txt [GOLD]
+   Coverage Score: 0.032266
+3. salary_benefits_test.txt
+   Coverage Score: 0.031754
+4. business_trip_test.txt
+   Coverage Score: 0.031498
+5. leave_policy_test.txt
+   Coverage Score: 0.030536
+
+
+###########################################################################
+ME04: 员工手册规定的年度带薪年假天数是多少？测试用休假制度对休假申请和审批有什么要求？
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidate Count: 9
+Candidate Recall: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.00it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+---------------------------------------------------------------------------
+ME04 | HYBRID + BGE RERANKER
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. employee_handbook.txt [GOLD]
+   Rerank Score: 0.991777
+2. leave_policy_test.txt [GOLD]
+   Rerank Score: 0.986887
+3. attendance_policy_test.txt
+   Rerank Score: 0.353582
+4. employee_handbook.txt
+   Rerank Score: 0.156286
+5. salary_benefits_test.txt
+   Rerank Score: 0.121628
+
+===========================================================================
+QUERY DECOMPOSITION
+===========================================================================
+
+Q1：员工手册年假
+Query: 员工手册规定员工每年享有多少天带薪年假？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. employee_handbook.txt
+  2. leave_policy_test.txt
+  3. salary_benefits_test.txt
+
+Q2：测试用休假制度
+Query: 测试用休假制度规定员工申请休假前需要提交什么申请？由谁审批？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. leave_policy_test.txt
+  2. employee_handbook.txt
+  3. attendance_policy_test.txt
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE
+===========================================================================
+Q1：员工手册年假 -> employee_handbook.txt
+Q2：测试用休假制度 -> leave_policy_test.txt
+
+---------------------------------------------------------------------------
+ME04 | HYBRID + GREEDY EVIDENCE COVERAGE
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. employee_handbook.txt [GOLD]
+   Coverage Score: 0.031778
+2. leave_policy_test.txt [GOLD]
+   Coverage Score: 0.032522
+3. employee_handbook.txt
+   Coverage Score: 0.031514
+4. business_trip_test.txt
+   Coverage Score: 0.031250
+5. salary_benefits_test.txt
+   Coverage Score: 0.031025
+
+
+###########################################################################
+ME05: 员工手册与测试用休假制度分别对病假证明材料、申请提交和审批流程作出了哪些规定？
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidate Count: 9
+Candidate Recall: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+---------------------------------------------------------------------------
+ME05 | HYBRID + BGE RERANKER
+---------------------------------------------------------------------------
+Gold Ranks: [3, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. leave_policy_test.txt [GOLD]
+   Rerank Score: 0.994760
+2. employee_handbook.txt
+   Rerank Score: 0.988295
+3. employee_handbook.txt [GOLD]
+   Rerank Score: 0.959208
+4. attendance_policy_test.txt
+   Rerank Score: 0.772752
+5. business_trip_test.txt
+   Rerank Score: 0.283415
+
+===========================================================================
+QUERY DECOMPOSITION
+===========================================================================
+
+Q1：员工手册病假证明
+Query: 员工手册对员工申请病假时需要提供哪些证明材料作出了什么规定？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.10it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. employee_handbook.txt
+  2. leave_policy_test.txt
+  3. employee_handbook.txt
+
+Q2：测试用休假制度
+Query: 测试用休假制度对病假证明材料、休假申请提交和负责人审批有什么要求？
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+Top 3:
+  1. leave_policy_test.txt
+  2. employee_handbook.txt
+  3. employee_handbook.txt
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE
+===========================================================================
+Q1：员工手册病假证明 -> employee_handbook.txt
+Q2：测试用休假制度 -> leave_policy_test.txt
+
+---------------------------------------------------------------------------
+ME05 | HYBRID + GREEDY EVIDENCE COVERAGE
+---------------------------------------------------------------------------
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Top Retrieved Documents:
+1. employee_handbook.txt [GOLD]
+   Coverage Score: 0.032522
+2. leave_policy_test.txt [GOLD]
+   Coverage Score: 0.032522
+3. employee_handbook.txt
+   Coverage Score: 0.031746
+4. attendance_policy_test.txt
+   Coverage Score: 0.031250
+5. business_trip_test.txt
+   Coverage Score: 0.030769
+
+
+###########################################################################
+DAY 09-18 AGGREGATE EVALUATION
+###########################################################################
+
+Candidate Recall: 5/5
+
+===========================================================================
+METHOD 1: VECTOR SEARCH
+===========================================================================
+Recall@1: 0.5000
+Recall@3: 1.0000
+Recall@5: 1.0000
+MRR: 1.0000
+Complete Evidence@1: 0.0000
+Complete Evidence@3: 1.0000
+Complete Evidence@5: 1.0000
+Mean Gold Evidence Rank: 1.5000
+
+===========================================================================
+METHOD 2: HYBRID + BGE RERANKER
+===========================================================================
+Recall@1: 0.5000
+Recall@3: 0.9000
+Recall@5: 1.0000
+MRR: 1.0000
+Complete Evidence@1: 0.0000
+Complete Evidence@3: 0.8000
+Complete Evidence@5: 1.0000
+Mean Gold Evidence Rank: 1.9000
+
+===========================================================================
+METHOD 3: HYBRID + GREEDY EVIDENCE COVERAGE
+===========================================================================
+Recall@1: 0.5000
+Recall@3: 1.0000
+Recall@5: 1.0000
+MRR: 1.0000
+Complete Evidence@1: 0.0000
+Complete Evidence@3: 1.0000
+Complete Evidence@5: 1.0000
+Mean Gold Evidence Rank: 1.5000
+
+===========================================================================
+COMPLETE EVIDENCE COMPARISON
+===========================================================================
+Method                          Complete@1     Complete@3     Complete@5     
+---------------------------------------------------------------------------
+Vector Search                   0/5          5/5          5/5
+Hybrid + Reranker               0/5          4/5          5/5
+Greedy Evidence Coverage        0/5          5/5          5/5
+
+===========================================================================
+Day 09-18 Evaluation Completed.
+ChromaDB data was not modified.
+===========================================================================

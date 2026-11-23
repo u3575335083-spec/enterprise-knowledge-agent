@@ -1,0 +1,378 @@
+===========================================================================
+Day 09-14 Multi-Evidence Retrieval Evaluation
+===========================================================================
+Evaluation questions: 5
+Candidate K: 10
+Evaluation Top K: 5
+Dataset structure validation passed.
+Total questions: 5
+
+Initializing ChromaDB...
+ChromaDB 向量数据库初始化成功！
+
+======================================================================
+Gold Chunk ID Validation
+======================================================================
+
+[ME01] 正式长期海外派遣补贴与季度绩效奖金有什么区别？分别按照什么方式确定或发放？
+  [OK] 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+  [OK] f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+[ME02] 短期海外商务差旅与正式长期海外派遣有什么区别？两者分别涉及哪些费用或补贴？
+  [OK] e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  [OK] 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+[ME03] 考勤记录是否直接决定海外派遣补贴金额？海外派遣补贴从什么时候开始计算？
+  [OK] 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  [OK] 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+[ME04] 员工手册规定的年度带薪年假天数是多少？测试用休假制度对休假申请和审批有什么要求？
+  [OK] 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  [OK] 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[ME05] 员工手册与测试用休假制度分别对病假证明材料、申请提交和审批流程作出了哪些规定？
+  [OK] e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  [OK] 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+======================================================================
+Total questions: 5
+Total Gold references: 10
+Missing Gold IDs: 0
+All Gold Chunk IDs exist in ChromaDB.
+No database data was modified.
+
+Initializing Embedding model...
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 952.21it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+
+Initializing BGE Reranker...
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/201 [00:00<00:05, 34.73it/s]Loading weights:   9%|▉         | 19/201 [00:00<00:01, 91.74it/s]Loading weights:  14%|█▍        | 29/201 [00:00<00:02, 80.12it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:01, 88.18it/s]Loading weights:  31%|███       | 62/201 [00:00<00:01, 118.62it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 295.21it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.755 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+
+All components initialized successfully.
+
+###########################################################################
+Processing 1/5: ME01
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.84it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+===========================================================================
+Question: ME01
+Query: 正式长期海外派遣补贴与季度绩效奖金有什么区别？分别按照什么方式确定或发放？
+===========================================================================
+
+[Vector Search]
+Gold Ranks: [2, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  2. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [GOLD]
+  3. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid + BGE Reranker]
+Gold Ranks: [1, 4]
+Complete@1: No
+Complete@3: No
+Complete@5: Yes
+Retrieved IDs:
+  1. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [GOLD]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+###########################################################################
+Processing 2/5: ME02
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.06s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.89it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.65it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+===========================================================================
+Question: ME02
+Query: 短期海外商务差旅与正式长期海外派遣有什么区别？两者分别涉及哪些费用或补贴？
+===========================================================================
+
+[Vector Search]
+Gold Ranks: [2, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid Search]
+Gold Ranks: [2, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid + BGE Reranker]
+Gold Ranks: [3, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 [GOLD]
+  2. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  3. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+###########################################################################
+Processing 3/5: ME03
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.02s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.80it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+===========================================================================
+Question: ME03
+Query: 考勤记录是否直接决定海外派遣补贴金额？海外派遣补贴从什么时候开始计算？
+===========================================================================
+
+[Vector Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+[Hybrid + BGE Reranker]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 [GOLD]
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [GOLD]
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+###########################################################################
+Processing 4/5: ME04
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+===========================================================================
+Question: ME04
+Query: 员工手册规定的年度带薪年假天数是多少？测试用休假制度对休假申请和审批有什么要求？
+===========================================================================
+
+[Vector Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [GOLD]
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+
+[Hybrid Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [GOLD]
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+[Hybrid + BGE Reranker]
+Gold Ranks: [2, 1]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [GOLD]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+###########################################################################
+Processing 5/5: ME05
+###########################################################################
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.01s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+===========================================================================
+Question: ME05
+Query: 员工手册与测试用休假制度分别对病假证明材料、申请提交和审批流程作出了哪些规定？
+===========================================================================
+
+[Vector Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  2. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [GOLD]
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+[Hybrid Search]
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  2. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [GOLD]
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+
+[Hybrid + BGE Reranker]
+Gold Ranks: [1, 3]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+Retrieved IDs:
+  1. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [GOLD]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [GOLD]
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+
+
+
+===========================================================================
+Calculating Multi-Evidence Metrics
+===========================================================================
+
+===========================================================================
+1. Vector Search
+===========================================================================
+
+一、Multi-Evidence Recall
+Multi-Evidence Recall@1: 0.5000
+Multi-Evidence Recall@3: 1.0000
+Multi-Evidence Recall@5: 1.0000
+
+二、Multi-Evidence Complete
+Multi-Evidence Complete@1: 0.0000
+Multi-Evidence Complete@3: 1.0000
+Multi-Evidence Complete@5: 1.0000
+
+三、排序质量
+MRR: 1.0000
+Multi-Evidence Mean Gold Evidence Rank: 1.5000
+
+===========================================================================
+2. Hybrid Search
+===========================================================================
+
+一、Multi-Evidence Recall
+Multi-Evidence Recall@1: 0.5000
+Multi-Evidence Recall@3: 1.0000
+Multi-Evidence Recall@5: 1.0000
+
+二、Multi-Evidence Complete
+Multi-Evidence Complete@1: 0.0000
+Multi-Evidence Complete@3: 1.0000
+Multi-Evidence Complete@5: 1.0000
+
+三、排序质量
+MRR: 1.0000
+Multi-Evidence Mean Gold Evidence Rank: 1.5000
+
+===========================================================================
+3. Hybrid Search + BGE Reranker
+===========================================================================
+
+一、Multi-Evidence Recall
+Multi-Evidence Recall@1: 0.5000
+Multi-Evidence Recall@3: 0.9000
+Multi-Evidence Recall@5: 1.0000
+
+二、Multi-Evidence Complete
+Multi-Evidence Complete@1: 0.0000
+Multi-Evidence Complete@3: 0.8000
+Multi-Evidence Complete@5: 1.0000
+
+三、排序质量
+MRR: 1.0000
+Multi-Evidence Mean Gold Evidence Rank: 1.9000
+
+===========================================================================
+FINAL MULTI-EVIDENCE COMPARISON
+===========================================================================
+
+Method                       Recall@3     Complete@3     Complete@5    Mean Rank
+Vector Search                  1.0000         1.0000         1.0000       1.5000
+Hybrid Search                  1.0000         1.0000         1.0000       1.5000
+Hybrid + Reranker              0.9000         0.8000         1.0000       1.9000
+
+===========================================================================
+Multi-Evidence Evaluation Completed.
+No ChromaDB data was modified.
+===========================================================================

@@ -1,0 +1,780 @@
+============================================================
+RAG 检索质量评估开始
+============================================================
+
+评估问题数量：20
+Top K：5
+Candidate K：10
+
+正在初始化 Embedding 模型...
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 1751.11it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+
+正在初始化 ChromaDB...
+ChromaDB 向量数据库初始化成功！
+
+正在初始化 BGE Reranker...
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 26/201 [00:00<00:00, 218.47it/s]Loading weights:  29%|██▉       | 59/201 [00:00<00:00, 259.51it/s]Loading weights:  43%|████▎     | 86/201 [00:00<00:00, 240.61it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 525.20it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.589 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+
+所有组件初始化完成。
+
+============================================================
+测试问题 1/20
+问题：公司的海外派遣补贴是多少？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.22it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.25it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.996931 [正确]
+  2. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.965370
+  3. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.904724
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.744032
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.006432
+
+============================================================
+测试问题 2/20
+问题：如果公司安排我去国外工作，每个月能多拿多少钱？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.32it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.696315 [正确]
+  2. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.386736
+  3. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.190934
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.081553
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.009649
+
+============================================================
+测试问题 3/20
+问题：海外派遣补助从什么时候开始发放？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+BM25 检索完成：知识库 9 个文本块，命中 4 个，返回 4 个。
+混合检索完成：向量候选 9 个，BM25 候选 4 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.31it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.955044 [正确]
+  2. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.389156
+  3. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.247127
+  4. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.182153
+  5. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.004522
+
+============================================================
+测试问题 4/20
+问题：正式派遣后每月有多少补贴？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.953252 [正确]
+  2. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.649893
+  3. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.496556
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.056940
+  5. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.019938
+
+============================================================
+测试问题 5/20
+问题：公司的正常工作时间是什么？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.30it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.834019 [正确]
+  2. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.810063
+  3. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.021368
+  4. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.004491
+  5. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.001578
+
+============================================================
+测试问题 6/20
+问题：公司一天实际上班几个小时？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.27it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.36it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.336677
+      Source: attendance_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工考勤管理制度  公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。  员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。  员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。  考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+  2. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.225777 [正确]
+      Source: employee_handbook.txt
+      Text: 员工手册  第一章：工作时间  公司实行标准工作制。员工工作时间为周一至周五， 上午9点至下午6点，中午休息1小时。  第二章：休假制度  员工每年享有5天带薪年假。 员工需要请假时，应提前向直属主管提交申请。 病假需要根据公司制度提供相关
+  3. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.029772
+      Source: business_trip_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工差旅管理制度  员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。  国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。  员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。  短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+  4. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.016110
+      Source: leave_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工休假管理制度  员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。  员工申请病假时，应根据公司要求提交医院出具的相关证明材料。  员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。  休假申请记录应由员工和所属部门妥善保存。
+  5. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.003147
+      Source: salary_benefits_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  薪酬福利管理制度  公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。  员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。  岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+
+============================================================
+测试问题 7/20
+问题：公司每周哪几天需要上班？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.28it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.36it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.746517 [正确]
+  2. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.571748
+  3. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.032525
+  4. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.004019
+  5. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.000904
+
+============================================================
+测试问题 8/20
+问题：员工一年有几天带薪年假？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.30it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.929798 [正确]
+  2. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.601293
+  3. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.321160
+  4. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.121303
+  5. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.105011
+
+============================================================
+测试问题 9/20
+问题：如果员工想请假，需要向谁申请？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.19it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.19it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.726348
+      Source: leave_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工休假管理制度  员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。  员工申请病假时，应根据公司要求提交医院出具的相关证明材料。  员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。  休假申请记录应由员工和所属部门妥善保存。
+  2. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.710840
+      Source: attendance_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工考勤管理制度  公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。  员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。  员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。  考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+  3. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.485658 [正确]
+      Source: employee_handbook.txt
+      Text: 员工手册  第一章：工作时间  公司实行标准工作制。员工工作时间为周一至周五， 上午9点至下午6点，中午休息1小时。  第二章：休假制度  员工每年享有5天带薪年假。 员工需要请假时，应提前向直属主管提交申请。 病假需要根据公司制度提供相关
+  4. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.365631
+      Source: employee_handbook.txt
+      Text: 提交申请。 病假需要根据公司制度提供相关证明。  第三章：试用期制度  新员工试用期为3个月。 试用期结束后，公司将根据员工的工作表现进行转正评估。
+  5. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.148101
+      Source: new_company_policy.txt
+      Text: 公司名称：星辰科技  海外派遣政策： 符合条件的员工可以申请海外派遣。 海外派遣员工每月享有 3000 元海外派遣补贴。 补贴从正式派遣之日起计算。
+
+============================================================
+测试问题 10/20
+问题：请病假需要提供什么材料？
+============================================================
+
+正确文本块 ID：
+  e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+
+Vector Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  5. a423c3b163de462f003d9fe91d073fe43b62393f56dd1cb0a8c8d7b368702e15
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.21it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.24it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.996023 [正确]
+  2. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.935149
+  3. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.788327
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.011469
+  5. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.003126
+
+============================================================
+测试问题 11/20
+问题：新员工入职后多久可以转正？
+============================================================
+
+正确文本块 ID：
+  e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+
+Vector Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.25it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.32it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.803412 [正确]
+  2. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.008674
+  3. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.003515
+  4. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.002003
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.001991
+
+============================================================
+测试问题 12/20
+问题：公司的试用期一般是几个月？
+============================================================
+
+正确文本块 ID：
+  e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+
+Vector Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  3. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.959300 [正确]
+  2. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.011589
+  3. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.008907
+  4. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.006867
+  5. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.006030
+
+============================================================
+测试问题 13/20
+问题：员工长期被派驻海外后，每个月固定享有多少补贴？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.28it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.986391
+      Source: business_trip_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工差旅管理制度  员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。  国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。  员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。  短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+  2. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.958767 [正确]
+      Source: new_company_policy.txt
+      Text: 公司名称：星辰科技  海外派遣政策： 符合条件的员工可以申请海外派遣。 海外派遣员工每月享有 3000 元海外派遣补贴。 补贴从正式派遣之日起计算。
+  3. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.948113
+      Source: salary_benefits_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  薪酬福利管理制度  公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。  员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。  岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.524034
+      Source: attendance_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工考勤管理制度  公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。  员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。  员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。  考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.008570
+      Source: leave_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工休假管理制度  员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。  员工申请病假时，应根据公司要求提交医院出具的相关证明材料。  员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。  休假申请记录应由员工和所属部门妥善保存。
+
+============================================================
+测试问题 14/20
+问题：正式海外派遣的月度补贴金额是多少，而不是短期出差报销费用？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+BM25 检索完成：知识库 9 个文本块，命中 6 个，返回 6 个。
+混合检索完成：向量候选 9 个，BM25 候选 6 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.19it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.989837
+  2. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.980793 [正确]
+  3. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.574668
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.331628
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.002388
+
+============================================================
+测试问题 15/20
+问题：长期海外派遣员工的补贴是否按照季度绩效考核结果计算？
+============================================================
+
+正确文本块 ID：
+  f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [正确]
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  2. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd [正确]
+  3. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.26it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.31it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.999358 [正确]
+      Source: salary_benefits_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  薪酬福利管理制度  公司根据员工实际工作岗位设置岗位津贴。岗位津贴属于岗位薪酬的一部分，具体金额根据岗位等级和工作职责确定。  员工绩效奖金根据季度绩效考核结果发放。绩效奖金与员工的工作表现、部门考核结果和公司经营情况有关。  岗位津贴和绩效奖金属于常规薪酬福利项目，不等同于员工长期海外派遣补贴。
+  2. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.863858
+      Source: business_trip_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工差旅管理制度  员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。  国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。  员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。  短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+  3. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.776385
+      Source: attendance_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工考勤管理制度  公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。  员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。  员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。  考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+  4. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.717777 [正确]
+      Source: new_company_policy.txt
+      Text: 公司名称：星辰科技  海外派遣政策： 符合条件的员工可以申请海外派遣。 海外派遣员工每月享有 3000 元海外派遣补贴。 补贴从正式派遣之日起计算。
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.001567
+      Source: leave_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工休假管理制度  员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。  员工申请病假时，应根据公司要求提交医院出具的相关证明材料。  员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。  休假申请记录应由员工和所属部门妥善保存。
+
+============================================================
+测试问题 16/20
+问题：海外派遣补贴从正式派遣之日起计算，还是按照国内出差天数计算？
+============================================================
+
+正确文本块 ID：
+  497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+
+Vector Search 排名：
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+  2. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 [正确]
+  3. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.21it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.22it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.998122
+  2. ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0 | Rerank Score: 0.996237 [正确]
+  3. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.669040
+  4. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.462242
+  5. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.001772
+
+============================================================
+测试问题 17/20
+问题：公司规定的正常上下班具体时间是什么？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  2. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  3. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  4. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  5. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.732200
+  2. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.476815 [正确]
+  3. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.035222
+  4. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.004518
+  5. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.002655
+
+============================================================
+测试问题 18/20
+问题：员工每周正常工作日具体是哪几天？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  3. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.27it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.479067 [正确]
+  2. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.303241
+  3. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.026043
+  4. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.001552
+  5. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.000799
+
+============================================================
+测试问题 19/20
+问题：员工每年实际享有多少天带薪年假？
+============================================================
+
+正确文本块 ID：
+  6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+
+Vector Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 [正确]
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+  3. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+  4. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+  5. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.30it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.38it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.959226 [正确]
+  2. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.295065
+  3. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.210952
+  4. ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd | Rerank Score: 0.139762
+  5. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.041827
+
+============================================================
+测试问题 20/20
+问题：员工申请病假时必须提交什么证明？
+============================================================
+
+正确文本块 ID：
+  050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+
+Vector Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [正确]
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+BM25 检索完成：知识库 9 个文本块，命中 7 个，返回 7 个。
+混合检索完成：向量候选 9 个，BM25 候选 7 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Search 排名：
+  1. e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740
+  2. 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d [正确]
+  3. 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1
+  4. 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+  5. 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.21it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.21it/s]
+Reranker 重排序完成：输入 9 个候选，输出 5 个结果。
+
+Hybrid + Reranker 排名：
+  1. ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d | Rerank Score: 0.997210 [正确]
+      Source: leave_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工休假管理制度  员工可以根据实际情况申请带薪年假、病假和事假。员工申请休假前，应按照公司流程提交申请，并由相应负责人审批。  员工申请病假时，应根据公司要求提交医院出具的相关证明材料。  员工年假额度根据适用的休假制度和员工工作年限确定。年假、病假和事假属于不同的休假类型，申请条件和审批要求也有所区别。  休假申请记录应由员工和所属部门妥善保存。
+  2. ID: e6d20eadf0b97f305e4b0de9100cf4b0b2157a4737dfc4c048eda708bfdd0740 | Rerank Score: 0.996988
+      Source: employee_handbook.txt
+      Text: 提交申请。 病假需要根据公司制度提供相关证明。  第三章：试用期制度  新员工试用期为3个月。 试用期结束后，公司将根据员工的工作表现进行转正评估。
+  3. ID: 6e5b317064e0aedecce4c2323e8aad50481b47064244d3a90a850d547912e7f1 | Rerank Score: 0.548558
+      Source: employee_handbook.txt
+      Text: 员工手册  第一章：工作时间  公司实行标准工作制。员工工作时间为周一至周五， 上午9点至下午6点，中午休息1小时。  第二章：休假制度  员工每年享有5天带薪年假。 员工需要请假时，应提前向直属主管提交申请。 病假需要根据公司制度提供相关
+  4. ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909 | Rerank Score: 0.027600
+      Source: attendance_policy_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工考勤管理制度  公司实行标准工作时间制度。员工应按照部门规定完成每日考勤，并通过公司指定系统记录上下班时间。  员工因工作需要加班，应提前向直属主管提出申请，经批准后方可安排加班。  员工迟到、早退或缺勤，应按照考勤管理规定进行记录和处理。  考勤记录用于核算员工出勤情况，不直接决定员工的海外派遣资格或海外派遣补贴金额。
+  5. ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74 | Rerank Score: 0.012381
+      Source: business_trip_test.txt
+      Text: 【测试用模拟制度数据——非真实公司政策】  员工差旅管理制度  员工因工作需要前往外地出差，可以按照差旅管理规定申请差旅补助。  国内出差补助按照实际出差天数计算，住宿费用根据城市标准和实际住宿凭证报销。  员工因短期商务活动前往国外，可以按照海外商务差旅规定申请相关费用报销。  短期海外商务差旅属于临时出差，与员工正式长期海外派遣属于不同的管理事项。差旅补助不等同于每月固定发放的海外派遣补贴。
+
+
+
+============================================================
+全部问题检索完成，开始计算评估指标
+============================================================
+
+============================================================
+1. Vector Search
+============================================================
+Recall@1: 0.8250
+Recall@3: 1.0000
+Recall@5: 1.0000
+MRR:      0.9250
+
+============================================================
+2. Hybrid Search
+============================================================
+Recall@1: 0.7250
+Recall@3: 0.9500
+Recall@5: 1.0000
+MRR:      0.8600
+
+============================================================
+3. Hybrid Search + BGE Reranker
+============================================================
+Recall@1: 0.6750
+Recall@3: 0.9750
+Recall@5: 1.0000
+MRR:      0.8417
+
+============================================================
+实验完成
+============================================================
+评估问题总数：20
+
+三种检索方案的 MRR 对比：
+Vector Search: 0.9250
+Hybrid Search: 0.8600
+Hybrid + Reranker: 0.8417
+
+检索质量评估结束。

@@ -1,0 +1,139 @@
+===========================================================================
+ME01 Multi-Evidence Coverage Reranking
+===========================================================================
+正在加载 BGE Embedding 模型...
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 1419.90it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+BGE 模型加载成功！
+ChromaDB 向量数据库初始化成功！
+正在加载 BGE Reranker 模型...
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/201 [00:00<00:02, 82.39it/s]Loading weights:  11%|█         | 22/201 [00:00<00:01, 94.15it/s]Loading weights:  17%|█▋        | 35/201 [00:00<00:01, 105.48it/s]Loading weights:  23%|██▎       | 46/201 [00:00<00:01, 94.42it/s] Loading weights:  62%|██████▏   | 124/201 [00:00<00:00, 309.23it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 343.26it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\JUHONG~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.575 seconds.
+Prefix dict has been built successfully.
+BGE Reranker 模型加载成功！
+BM25 检索完成：知识库 9 个文本块，命中 5 个，返回 5 个。
+混合检索完成：向量候选 9 个，BM25 候选 5 个，融合候选 9 个，最终返回 9 个。
+
+Hybrid Candidates: 9
+Candidate Recall Check: PASS
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.13it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.08it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+BASELINE: ORIGINAL QUESTION RERANKING
+===========================================================================
+Gold Ranks: [4, 1]
+Complete@1: No
+Complete@3: No
+Complete@5: Yes
+
+Retrieved Documents:
+
+1. salary_benefits_test.txt [GOLD]
+   ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+   Rerank Score: 0.997523
+
+2. business_trip_test.txt
+   ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+   Rerank Score: 0.958617
+
+3. attendance_policy_test.txt
+   ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+   Rerank Score: 0.624864
+
+4. new_company_policy.txt [GOLD]
+   ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+   Rerank Score: 0.604836
+
+5. leave_policy_test.txt
+   ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+   Rerank Score: 0.003828
+
+Running sub-question: Q1：海外派遣补贴
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.13it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.09it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+SUB-QUESTION RANKING: Q1：海外派遣补贴
+Query: 正式长期海外派遣员工每月可以获得多少补贴？补贴从什么时候开始计算？
+===========================================================================
+1. new_company_policy.txt [GOLD] | Score: 0.997448
+2. business_trip_test.txt | Score: 0.979979
+3. salary_benefits_test.txt | Score: 0.951917
+4. attendance_policy_test.txt | Score: 0.708650
+5. leave_policy_test.txt | Score: 0.002908
+6. employee_handbook.txt | Score: 0.001308
+7. employee_handbook.txt | Score: 0.000067
+8. version_test.txt | Score: 0.000037
+9. version_test.txt | Score: 0.000037
+
+Running sub-question: Q2：季度绩效奖金
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  2.11it/s]
+Reranker 重排序完成：输入 9 个候选，输出 9 个结果。
+
+===========================================================================
+SUB-QUESTION RANKING: Q2：季度绩效奖金
+Query: 员工的季度绩效奖金根据什么考核结果确定或发放？
+===========================================================================
+1. salary_benefits_test.txt [GOLD] | Score: 0.997966
+2. attendance_policy_test.txt | Score: 0.019365
+3. leave_policy_test.txt | Score: 0.005537
+4. business_trip_test.txt | Score: 0.003965
+5. employee_handbook.txt | Score: 0.003038
+6. employee_handbook.txt | Score: 0.000586
+7. new_company_policy.txt | Score: 0.000043
+8. version_test.txt | Score: 0.000037
+9. version_test.txt | Score: 0.000037
+
+===========================================================================
+GREEDY EVIDENCE COVERAGE SELECTION
+===========================================================================
+Q1：海外派遣补贴 -> new_company_policy.txt (RRF Score: 0.031319)
+Q2：季度绩效奖金 -> salary_benefits_test.txt (RRF Score: 0.032266)
+
+Evidence documents selected: 2
+
+===========================================================================
+MULTI-EVIDENCE RRF COVERAGE RERANKING
+===========================================================================
+Gold Ranks: [1, 2]
+Complete@1: No
+Complete@3: Yes
+Complete@5: Yes
+
+Retrieved Documents:
+
+1. new_company_policy.txt [GOLD]
+   ID: 497c7d45409232e9b171abb1f99c57aae23d9fdb3a3deadb5b3fbce2023ba9b0
+   Coverage Score: 0.031319
+
+2. salary_benefits_test.txt [GOLD]
+   ID: f715d2a933dfa22c56e0f865532c397b9bc5d11e2f92b3ebbba2fbf7ebd136fd
+   Coverage Score: 0.032266
+
+3. business_trip_test.txt
+   ID: e644ebff6fffe2eab45a706989da73a54be851354f4ebf58f662b20e01e82a74
+   Coverage Score: 0.031754
+
+4. attendance_policy_test.txt
+   ID: 6ff03db5ef7ef255164b3d232438beb380c0d2599b665746e8d97f208c2b1909
+   Coverage Score: 0.031754
+
+5. leave_policy_test.txt
+   ID: 050a5fe2cd64e5f3894d4de874ded891a1615a8f967b3cf76e856fa538b2833d
+   Coverage Score: 0.031258
+
+===========================================================================
+FINAL COMPARISON
+===========================================================================
+Method                              Gold Ranks         Complete@3
+---------------------------------------------------------------------------
+Original BGE Reranker               [4, 1]             No
+Multi-Evidence RRF                  [1, 2]             Yes
+
+===========================================================================
+Experiment completed.
+No ChromaDB data was modified.
+===========================================================================
