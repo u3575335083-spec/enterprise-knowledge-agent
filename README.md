@@ -22,39 +22,37 @@ Key capabilities:
 - Document upload, version management, and deletion
 - Retrieval evaluation and error analysis
 
+
 ## 2. System Architecture
 
-```text
-                  User
-                   |
-             Streamlit UI
-                   |
-                FastAPI
-                   |
-              LangGraph
-                   |
-          Query Processing
-                   |
-            Retrieval Layer
-                   |
-        +----------+----------+
-        |                     |
-   Vector Search          BM25 Search
-        |                     |
-        +----------+----------+
-                   |
-             RRF Fusion
-                   |
-             BGE Reranker
-                   |
-       Evidence Selection
-                   |
-           Context Assembly
-                   |
-             Qwen LLM
-                   |
-             Final Answer
+The system follows a modular architecture covering user interaction, workflow orchestration, hybrid retrieval, evidence selection, and LLM-based answer generation.
+
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit UI]
+    B --> C[FastAPI Backend]
+    C --> D[LangGraph Workflow]
+
+    D --> E[Query Processing]
+    E --> F[Retrieval Layer]
+
+    F --> G[Vector Search]
+    F --> H[BM25 Search]
+
+    G --> I[RRF Fusion]
+    H --> I
+
+    I --> J[BGE Reranker]
+    J --> K[Evidence Selection]
+    K --> L[Context Assembly]
+    L --> M[Qwen LLM]
+    M --> N[Final Answer]
+
+    O[ChromaDB] <--> G
+    P[Document Ingestion] --> O
+</mermaid>
 ```
+
 
 ## 3. Technology Stack
 
