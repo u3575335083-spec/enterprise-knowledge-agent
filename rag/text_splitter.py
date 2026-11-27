@@ -1,3 +1,4 @@
+
 def split_text(text, chunk_size=300, overlap=50):
     """
     将文本切分成多个 Chunk。
@@ -22,6 +23,10 @@ def split_text(text, chunk_size=300, overlap=50):
 
         if chunk:
             chunks.append(chunk)
+
+        # 已经到达文本末尾，不再生成多余 Chunk
+        if end >= len(text):
+            break
 
         start += chunk_size - overlap
 

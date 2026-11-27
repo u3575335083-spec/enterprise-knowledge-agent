@@ -10,7 +10,9 @@ class LocalEmbedding:
         self.model_name = "BAAI/bge-small-zh-v1.5"
 
         # BGE 中文检索模型推荐的 Query 指令
-        self.query_instruction = "为这个句子生成表示以用于检索相关文章："
+        self.query_instruction = (
+            "为这个句子生成表示以用于检索相关文章："
+        )
 
         print("正在加载 BGE Embedding 模型...")
 
@@ -40,7 +42,7 @@ class LocalEmbedding:
         """
         将用户问题转换为检索向量
         """
-        if not query or not query.strip():
+        if not isinstance(query, str) or not query.strip():
             raise ValueError("查询内容不能为空")
 
         query_text = self.query_instruction + query.strip()

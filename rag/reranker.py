@@ -84,6 +84,12 @@ class BGEReranker:
             convert_to_numpy=True
         )
 
+        # 检查模型返回的分数数量是否与候选文档数量一致
+        if len(scores) != len(documents):
+            raise ValueError(
+                f"Reranker 返回的分数数量 ({len(scores)}) "
+                f"与候选文档数量 ({len(documents)}) 不一致"
+            )
         # 3. 将分数添加到原始检索结果
         reranked_results = []
 

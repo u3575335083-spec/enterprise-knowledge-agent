@@ -32,3 +32,11 @@ enterprise-knowledge-agent/
 
 # Debug output
 response.json
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Local backup files
+*.bak
