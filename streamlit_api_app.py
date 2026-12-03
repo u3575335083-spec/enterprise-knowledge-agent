@@ -117,7 +117,7 @@ for message in st.session_state.messages:
 
                             st.write(
                                 "文本块：",
-                                source.get("chunk", "未知")
+                                source.get("chunk_index", source.get("chunk", "未知"))
                             )
 
                             st.write(

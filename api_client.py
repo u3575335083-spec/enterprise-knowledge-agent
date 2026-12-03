@@ -1,8 +1,9 @@
 
+import os
 import requests
 
-# FastAPI 后端地址
-API_BASE_URL = "http://127.0.0.1:8000"
+# FastAPI 后端地址，可通过环境变量切换本地和 Docker 环境
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
 def check_backend():
