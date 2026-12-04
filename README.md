@@ -22,7 +22,6 @@ Key capabilities:
 - Document upload, version management, and deletion
 - Retrieval evaluation and error analysis
 
-
 ## 2. System Architecture
 
 The system follows a modular architecture consisting of user interfaces, LangGraph workflow orchestration, retrieval pipelines, and LLM-based answer generation.
@@ -383,8 +382,86 @@ streamlit run streamlit_api_app.py
 ```bash
 python langgraph_chat.py
 ```
+## 10. Docker Deployment
+The project supports containerized deployment using Docker Engine and Docker Compose.
 
-## 10. Engineering Highlights
+### Prerequisites
+
+- Docker Engine
+- Docker Compose v2
+- A valid DashScope API key
+
+### Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+DASHSCOPE_API_KEY=your_api_key
+QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+QWEN_MODEL=qwen3.8-flash
+```
+
+**Never commit `.env` or API credentials to GitHub.**
+
+### Build and start containers
+
+Run from the project root:
+
+```bash
+docker compose up -d --build
+```
+
+Check service status:
+
+```bash
+docker compose ps
+```
+
+The frontend starts after the backend passes its health check.
+
+### Access the application
+
+| Service | URL |
+|---|---|
+| Streamlit Web Interface | http://localhost:8501 |
+| FastAPI Backend | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
+
+### Container management
+
+View container logs:
+
+```bash
+docker compose logs -f
+```
+
+Stop and remove containers:
+
+```bash
+docker compose down
+```
+
+Start services:
+
+```bash
+docker compose up -d
+```
+
+Rebuild images and start services:
+
+```bash
+docker compose up -d --build
+```
+
+### Persistent data and model cache
+
+- The local `data/` directory is mounted into the backend container to preserve the ChromaDB database.
+- The Hugging Face model cache is mounted into the backend container to reuse downloaded embedding and reranker models.
+- The Hugging Face cache path in `compose.yaml` is machine-specific and may need adjustment on other systems.
+- The `.env` file is excluded from the Docker build context through `.dockerignore`.
+
+## 11. Engineering Highlights
 
 - Modular RAG pipeline design and implementation
 - Hybrid retrieval with vector search, BM25, and Reciprocal Rank Fusion (RRF)
@@ -397,7 +474,7 @@ python langgraph_chat.py
 - Automated unit, integration, API, and end-to-end testing
 
 
-## 11. Testing and Quality Assurance
+## 12. Testing and Quality Assurance
 
 The project includes unit tests, API tests, component integration tests, and end-to-end tests.
 
@@ -446,7 +523,7 @@ Run tests with coverage:
 python -m pytest ./tests --cov --cov-branch --cov-report=term-missing
 ```
 
-## 12. Future Improvements
+## 13. Future Improvements
 
 - Expand the multi-evidence evaluation dataset.
 - Improve query decomposition and evidence alignment.
@@ -455,7 +532,7 @@ python -m pytest ./tests --cov --cov-branch --cov-report=term-missing
 - Improve document parsing and chunking strategies.
 - Expand automated test coverage for production-oriented edge cases.
 
-## 13. Project Status
+## 14. Project Status
 
 The core RAG pipeline, retrieval strategies, LangGraph workflow, FastAPI backend, and Streamlit interfaces have been implemented and tested.
 
