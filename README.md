@@ -38,54 +38,69 @@ flowchart TD
     CLI --> D
 
     D --> E[Query Rewrite]
-    E --> F{Retrieval Mode}
+    E --> F[Retrieve]
 
-    F -->|Hybrid| G[Hybrid Retrieval]
-    F -->|Evidence-aware| H[Evidence-aware Retrieval]
+    subgraph Retrieval [Retrieval Layer]
+        F --> G{Retrieval Mode}
 
-    subgraph Hybrid_Pipeline [Hybrid Retrieval Pipeline]
-        G --> I[Vector Search]
-        G --> J[BM25 Search]
-        I --> K[RRF Fusion]
-        J --> K
-        K --> L[BGE Reranker]
+        G -->|Hybrid| H[Hybrid Retrieval]
+        G -->|Evidence-aware| I[Evidence-aware Retrieval]
+
+        subgraph Hybrid_Pipeline [Hybrid Retrieval Pipeline]
+            H --> J[BGE Embedding]
+            J --> K[Vector Search]
+            J --> L[BM25 Search]
+            K --> M[RRF Fusion]
+            L --> M
+            M --> N[BGE Reranker]
+            N --> O[Top-K Documents]
+        end
+
+        subgraph Evidence_Pipeline [Evidence-aware Retrieval Pipeline]
+            I --> P[BGE Embedding]
+            P --> Q[Hybrid Candidate Retrieval]
+            Q --> S[Qwen Query Decomposition]
+            S --> T{Needs Decomposition?}
+
+            T -->|Yes| U[Per-subquery BGE Reranking]
+            U --> V[Source-aware Greedy Evidence Selection]
+            V --> X[Selected Evidence]
+
+            T -->|No / Failed| Y[Original Query BGE Reranker]
+            Y --> Z[Top-K Documents]
+        end
     end
 
-    subgraph Evidence_Pipeline [Evidence-aware Pipeline]
-        H --> M[Vector Search + BM25]
-        M --> N[RRF Fusion]
-        N --> O[Query Decomposition]
-        O --> P[Evidence Selector]
-        P -->|No decomposition| Q[BGE Reranker Fallback]
-    end
+    O --> AA[Retrieved Documents]
+    X --> AA
+    Z --> AA
 
-    L --> R[Retrieved Documents]
-    P --> R
-    Q --> R
+    AA --> AB{Any Documents Retrieved?}
+    AB -->|Yes| AC[Prompt Construction]
+    AB -->|No| AD[Fallback Response]
 
-    R --> S{Any Documents Retrieved?}
-    S -->|Yes| T[Context Assembly]
-    S -->|No| U[Fallback Response]
+    AC --> AE[Qwen LLM]
+    AE --> AF[Final Answer]
 
-    T --> V[Qwen LLM]
-    V --> W[Final Answer]
+    AD --> AG[END]
+    AF --> AG
 
-    X[Document Upload and Ingestion] --> Y[Text Splitting and Embedding]
-    Y --> Z[(ChromaDB)]
-    Z <--> I
-    Z <--> J
-    Z <--> M
+    AH[Document Upload and Ingestion] --> AI[Text Splitting and Embedding]
+    AI --> AJ[(ChromaDB)]
+    AJ --> K
+
+    I -.->|Retrieve-node fallback: exception or empty results| H
 ```
 
 ### Main Workflow Components
 
 - **User Interfaces:** Streamlit web application and LangGraph command-line interface.
 - **Backend:** FastAPI provides REST endpoints for chat and document management.
-- **Workflow Orchestration:** LangGraph manages query rewriting, retrieval, relevance checking, answer generation, and fallback handling.
+- **Workflow Orchestration:** LangGraph orchestrates query rewriting, retrieval, document-presence checking, answer generation, and fallback handling.
 - **Hybrid Retrieval:** Combines vector search and BM25 using Reciprocal Rank Fusion (RRF), followed by BGE cross-encoder reranking.
-- **Evidence-aware Retrieval:** Performs query decomposition and multi-evidence selection, with a reranking fallback when decomposition is not used.
+- **Evidence-aware Retrieval:** Builds a hybrid candidate pool using vector search, BM25, and RRF. Qwen decomposes complex queries into sub-queries, BGE reranks candidates for each sub-query, and a source-aware greedy selector combines evidence coverage scoring with a source-diversity penalty. If decomposition is not used or produces insufficient valid sub-queries, the original query is reranked with BGE.
 - **Knowledge Storage:** ChromaDB stores document embeddings and metadata.
-- **Answer Generation:** Qwen generates answers based on retrieved document context.
+- **Answer Generation:** The RAG service constructs prompts using retrieved documents and conversation history, then calls the Qwen LLM to generate answers.
 
 
 ## 3. Technology Stack
@@ -93,16 +108,19 @@ flowchart TD
 | Component | Technology |
 |---|---|
 | Programming Language | Python |
-| LLM | Qwen API |
-| Embedding | BGE |
+| LLM | Qwen API (DashScope OpenAI-compatible API) |
+| LLM Client | OpenAI Python SDK |
+| Embedding | BGE via Sentence Transformers |
+| Deep Learning Framework | PyTorch |
 | Vector Database | ChromaDB |
-| Keyword Retrieval | BM25 |
-| Ranking Fusion | Reciprocal Rank Fusion |
-| Reranking | BGE Cross-Encoder |
+| Keyword Retrieval | BM25 (`rank-bm25`, `jieba`) |
+| Ranking Fusion | Reciprocal Rank Fusion (RRF, custom implementation) |
+| Reranking | BGE Cross-Encoder via Sentence Transformers |
 | Agent Framework | LangGraph |
-| Backend | FastAPI |
+| Backend | FastAPI, Uvicorn |
 | Frontend | Streamlit |
 | Document Processing | PyMuPDF, python-docx |
+| Testing | pytest |
 
 ## 4. Retrieval Methods
 
@@ -116,11 +134,16 @@ The two ranked lists are merged using Reciprocal Rank Fusion (RRF).
 
 The fused candidates are reordered using a BGE cross-encoder reranker.
 
-### Greedy Evidence Coverage
+### Source-aware Greedy Evidence Selection
 
-A source-aware evidence selection strategy designed to improve multi-evidence coverage.
+The evidence selector uses a two-stage greedy strategy:
 
-It prioritizes relevant evidence while considering whether different evidence sources have already been represented.
+1. **Initial Coverage:** Selects the top-ranked evidence for each valid sub-query.
+2. **Iterative Selection:** Selects remaining candidates based on RRF coverage scores, adjusted by a source-diversity penalty.
+
+The source penalty reduces the preference for repeatedly selecting evidence from the same source without strictly excluding it.
+
+This strategy aims to improve multi-evidence coverage while maintaining source diversity.
 
 ### Evidence-aware Retrieval
 
@@ -128,17 +151,25 @@ An experimental retrieval approach designed for questions requiring multiple sup
 
 The pipeline consists of:
 
-1. Vector search and BM25 candidate retrieval
-2. Reciprocal Rank Fusion (RRF)
-3. Query decomposition and evidence-aware selection
-4. BGE reranking fallback when query decomposition is not used
-
-The evidence selector uses a source-aware greedy strategy to select complementary evidence from the retrieved candidate set.
+1. Hybrid candidate retrieval using vector search, BM25, and RRF
+2. Qwen-based query decomposition for complex multi-evidence questions
+3. Per-subquery BGE cross-encoder reranking
+4. Source-aware greedy evidence selection using RRF coverage scores and source-diversity penalties
+5. Original-query BGE reranking fallback when decomposition is not used or produces insufficient valid sub-queries
 
 This approach was implemented and evaluated separately from the standard hybrid retrieval pipeline.
 
 
 ## 5. Retrieval Evaluation
+
+### Evaluation Metrics
+
+All metrics are calculated per question and then averaged across the evaluation dataset.
+
+- **Recall@K:** For each question, the number of Gold Evidence chunks retrieved within the Top-K results is divided by the total number of Gold Evidence chunks for that question. The per-question scores are then averaged across the dataset.
+- **MRR (Mean Reciprocal Rank):** The average reciprocal rank of the first retrieved Gold Evidence for each question. It measures how early the first relevant chunk appears, not whether all supporting chunks are retrieved.
+- **Complete Evidence@K:** The proportion of questions for which all annotated Gold Evidence chunks appear within the Top-K results.
+- **Mean Gold Evidence Rank:** The average rank of all Gold Evidence chunks for each question, averaged across questions. Missing Gold Evidence is assigned a rank of K+1, where K is the number of retrieved results for that question. Lower values indicate better ranking performance.
 
 Retrieval performance was evaluated using two independent datasets: single-evidence retrieval and multi-evidence retrieval.
 
@@ -210,6 +241,10 @@ The method uses query decomposition to identify complementary evidence candidate
 
 Vector Search also achieved Complete Evidence@3 = 1.00 on this dataset. Therefore, the experiment demonstrates that Greedy Evidence Coverage can recover the multi-evidence coverage degradation introduced by the Hybrid + Reranker pipeline, but does not establish superiority over Vector Search.
 
+**Comparison with Source-aware Greedy Selection:**
+
+The Source-aware Greedy variant additionally applies a soft source-diversity penalty during iterative evidence selection. It achieved the same aggregate metrics as the standard Greedy Coverage strategy on this dataset. Therefore, this experiment does not demonstrate a measurable performance improvement from the source-diversity penalty.
+
 ### 5.4 Evidence-aware Retrieval Experiment
 
 An additional experiment compares Hybrid Search + Greedy Evidence Coverage with an Evidence-aware Retrieval strategy.
@@ -241,17 +276,54 @@ All reported results should therefore be interpreted as preliminary experimental
 
 ## 6. Application Interfaces
 
-The project provides multiple ways to interact with the system:
+The project provides two Streamlit web interfaces, a FastAPI REST API, and an independent LangGraph command-line interface.
 
-- Streamlit UI with direct RAG service integration
-- Streamlit UI with FastAPI backend integration
-- FastAPI REST API
-- LangGraph command-line interface
+### Streamlit Web Interfaces
 
-The retrieval strategy can be selected between:
+- **Direct HTTP Integration:** Sends HTTP requests directly to the FastAPI `/chat` endpoint using the `requests` library.
+- **API Client Integration:** Uses a dedicated API client (`api_client.py`) to communicate with FastAPI, supporting backend health checks, configurable retrieval parameters, and environment-based API URL configuration.
+
+Both interfaces support two retrieval modes:
 
 - `hybrid`
 - `evidence_aware`
+
+### FastAPI REST API
+
+The FastAPI backend provides the following endpoints:
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/health` | GET | Checks backend availability |
+| `/chat` | POST | Executes the LangGraph workflow and returns generated answers and source references |
+| `/knowledge-base/status` | GET | Returns knowledge base status and document chunk count |
+| `/documents` | GET | Lists registered documents |
+| `/documents/upload` | POST | Uploads and ingests documents with content hashing and version management |
+| `/documents/{document_id}` | GET | Retrieves document metadata and text chunks |
+| `/documents/{document_id}` | DELETE | Deletes a document and its associated text chunks |
+
+### Document Management
+
+The document management module supports:
+
+- TXT, PDF, DOCX, and Markdown files
+- A maximum upload size of 20 MB
+- SHA-256-based file content identification
+- Duplicate upload detection and skipping
+- Document version management
+- New-version validation before old-version cleanup
+- Document listing, retrieval, and deletion
+
+### LangGraph Command-Line Interface
+
+The independent CLI (`langgraph_chat.py`) directly initializes the RAG service and invokes the LangGraph workflow.
+
+It supports:
+
+- Interactive retrieval mode selection
+- Multi-turn conversations with conversation history management
+- Answer generation and source reference display
+- Conversation history clearing and session termination
 
 ## 7. Project Structure
 
@@ -291,12 +363,19 @@ enterprise-knowledge-agent/
 │
 ├── tests/
 │   ├── test_agent_graph.py
+│   ├── test_document_loader.py
 │   ├── test_documents_api.py
+│   ├── test_documents_routes.py
+│   ├── test_embeddings.py
 │   ├── test_end_to_end.py
 │   ├── test_evidence_selector.py
 │   ├── test_ingestion.py
+│   ├── test_llm.py
+│   ├── test_main_api.py
 │   ├── test_qa.py
-│   └── ...
+│   ├── test_reranker.py
+│   ├── test_text_splitter.py
+│   └── test_vector_store.py
 │
 ├── api_client.py
 ├── api_server.py
@@ -304,12 +383,22 @@ enterprise-knowledge-agent/
 ├── main.py
 ├── streamlit_app.py
 ├── streamlit_api_app.py
+│
+├── scripts/
+│   └── ... (辅助检查与调试脚本)
+│
+├── Dockerfile
+├── compose.yaml
+├── .dockerignore
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
 ## 8. Installation
+
+API_BASE_URL=http://127.0.0.1:8000
+- `API_BASE_URL`: The FastAPI backend URL used by the API client. Defaults to `http://127.0.0.1:8000`.
 
 ### Prerequisites
 
@@ -319,14 +408,18 @@ enterprise-knowledge-agent/
 
 ### Create a virtual environment
 
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows PowerShell:
+On Windows PowerShell:
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+On Linux / WSL:
+
+```bash
+python -m venv .venv-linux
+source .venv-linux/bin/activate
 ```
 
 ### Install dependencies
@@ -353,14 +446,14 @@ QWEN_MODEL=qwen3.8-flash
 
 ## 9. Run the Application
 
-The project provides a FastAPI backend, a Streamlit web interface, and a LangGraph command-line interface.
+The project provides a FastAPI backend, two Streamlit web interfaces, and a LangGraph command-line interface.
 
-Start the FastAPI backend before launching the API-backed Streamlit interface. The LangGraph CLI can be run separately.
+Start the FastAPI backend before launching either Streamlit interface. The LangGraph CLI can be run separately.
 
 ### Start FastAPI
 
 ```bash
-uvicorn api_server:app --reload
+uvicorn main:app --reload
 ```
 
 The API documentation is available at:
@@ -371,7 +464,14 @@ http://127.0.0.1:8000/docs
 
 ### Start Streamlit
 
-Open another terminal and run:
+Start either Streamlit interface in a separate terminal after starting the FastAPI backend.
+
+**Option 1: Direct HTTP Integration**
+
+```bash
+streamlit run streamlit_app.py
+```
+**Option 2: API Client Integration**
 
 ```bash
 streamlit run streamlit_api_app.py
@@ -383,6 +483,7 @@ streamlit run streamlit_api_app.py
 python langgraph_chat.py
 ```
 ## 10. Docker Deployment
+
 The project supports containerized deployment using Docker Engine and Docker Compose.
 
 ### Prerequisites
@@ -400,6 +501,9 @@ DASHSCOPE_API_KEY=your_api_key
 QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 QWEN_MODEL=qwen3.8-flash
 ```
+
+The environment variables are injected into the backend container at runtime through Docker Compose.
+The frontend container uses `http://backend:8000` as its API base URL through the Docker Compose service network. This overrides the local default URL (`http://127.0.0.1:8000`).
 
 **Never commit `.env` or API credentials to GitHub.**
 
@@ -457,9 +561,20 @@ docker compose up -d --build
 ### Persistent data and model cache
 
 - The local `data/` directory is mounted into the backend container to preserve the ChromaDB database.
-- The Hugging Face model cache is mounted into the backend container to reuse downloaded embedding and reranker models.
+- The Hugging Face model cache is mounted into the backend container as read-only to reuse downloaded embedding and reranker models.
 - The Hugging Face cache path in `compose.yaml` is machine-specific and may need adjustment on other systems.
-- The `.env` file is excluded from the Docker build context through `.dockerignore`.
+- The `.env` file is excluded from the Docker build context through `.dockerignore` and injected into the backend container at runtime.
+
+### Deployment Verification
+
+The Docker deployment was tested with the following operations:
+
+- Backend health check and knowledge base status query.
+- Streamlit application startup and interactive access.
+- Successful question answering in both hybrid and evidence-aware retrieval modes.
+- Document listing and document detail retrieval.
+- TXT document upload, detail retrieval, and deletion through the API.
+- Verification that the ChromaDB collection count returned to its original value after deleting the temporary test document.
 
 ## 11. Engineering Highlights
 
@@ -478,9 +593,9 @@ docker compose up -d --build
 
 The project includes unit tests, API tests, component integration tests, and end-to-end tests.
 
-### Test Coverage
+### Test Scope
 
-| Test Category | Coverage |
+| Test Category | Tested Components and Behaviors |
 |---|---|
 | Agent Graph | Workflow orchestration and fallback behavior |
 | RAG Pipeline | Retrieval, reranking, and evidence selection |
@@ -489,18 +604,54 @@ The project includes unit tests, API tests, component integration tests, and end
 | REST API | Chat, upload, document listing, and deletion |
 | End-to-End | Document upload, retrieval, answer generation, and deletion |
 
+### Test Environment
+
+The latest full test and coverage run was performed in the following environment:
+
+- Operating System: Ubuntu on WSL2
+- Python: 3.14.4
+- pytest: 9.2.0
+- pytest-cov: 7.1.0
+- coverage: 7.18.0
+
 ### Test Results
 
-- Total tests passed: **231**
-- Failed tests: **0**
-- Overall test coverage: **99%**
-- End-to-end integration tests: **2**
+The latest automated test run reported:
 
-Most core application modules, including FastAPI routes, LangGraph workflow, RAG services, and vector store operations, achieved 100% test coverage. The evidence selection module achieved 98% coverage.
+| Metric | Result |
+|---|---:|
+| Total tests passed | 231 |
+| Failed tests | 0 |
+| Overall reported coverage | 99% |
+| Statements | 2,988 |
+| Uncovered statements | 15 |
+| Branches | 406 |
+| Partially covered branches | 5 |
+| End-to-end integration tests | 2 |
+| Test execution time | 126.87 seconds |
+
+Most core application modules achieved 100% coverage:
+
+| Module | Coverage |
+|---|---:|
+| `agent/graph.py` | 100% |
+| `api/documents.py` | 100% |
+| `loaders/document_loader.py` | 100% |
+| `main.py` | 100% |
+| `rag/embeddings.py` | 100% |
+| `rag/evidence_selector.py` | 98% |
+| `rag/ingestion.py` | 100% |
+| `rag/llm.py` | 100% |
+| `rag/qa.py` | 100% |
+| `rag/reranker.py` | 100% |
+| `rag/text_splitter.py` | 100% |
+| `rag/vector_store.py` | 100% |
+
+The overall coverage figure is the result reported by pytest-cov for all measured files, including test modules. It should not be interpreted as a production reliability guarantee.
 
 ### End-to-End Testing
 
-The end-to-end tests use:
+The two end-to-end tests use:
 
 - A real FastAPI application and TestClient
 - An isolated ChromaDB instance
@@ -513,11 +664,13 @@ The tests validate document ingestion, vector and BM25 retrieval with RRF fusion
 
 ### Run Tests
 
+Run the complete test suite:
+
 ```bash
 python -m pytest ./tests -v
 ```
 
-Run tests with coverage:
+Run tests with statement and branch coverage:
 
 ```bash
 python -m pytest ./tests --cov --cov-branch --cov-report=term-missing
